@@ -760,18 +760,23 @@ local function refresh(wgt, event, touchState)
         wgt.cell_color = COLOR_THEME_DISABLED
     end
 
+    refreshZoneSmall(wgt)
+    
     if (event ~= nil) then
-        refreshAppMode(wgt, event, touchState)
-        return
+        if (touchState and touchState.tapCount == 2) or (event and event == EVT_VIRTUAL_EXIT) then
+            lcd.exitFullScreen()
+        end
+        -- refreshAppMode(wgt, event, touchState)
+        -- return
     end
 
     -- if     wgt.zone.w > 380 and wgt.zone.h > 165 then refreshZoneXLarge(wgt)
     -- else
-    if wgt.zone.w > 180 and wgt.zone.h > 145 then refreshZoneLarge(wgt)
-    elseif wgt.zone.w > 170 and wgt.zone.h >  80 then refreshZoneMedium(wgt)
-    elseif wgt.zone.w > 150 and wgt.zone.h >  28 then refreshZoneSmall(wgt)
-    elseif wgt.zone.w >  65 and wgt.zone.h >  35 then refreshZoneTiny(wgt)
-    end
+    -- if wgt.zone.w > 180 and wgt.zone.h > 145 then refreshZoneLarge(wgt)
+    -- elseif wgt.zone.w > 170 and wgt.zone.h >  80 then refreshZoneMedium(wgt)
+    -- elseif wgt.zone.w > 150 and wgt.zone.h >  28 then refreshZoneSmall(wgt)
+    -- elseif wgt.zone.w >  65 and wgt.zone.h >  35 then refreshZoneTiny(wgt)
+    -- end
 
 end
 
